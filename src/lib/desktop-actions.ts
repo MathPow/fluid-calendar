@@ -13,6 +13,7 @@ const absPath = z
 export const DESKTOP_ACTIONS = {
   open_url: {
     label: "Ouvrir une adresse",
+    labelKey: "desktopActions.openUrl",
     schema: z.object({
       url: z
         .string()
@@ -23,14 +24,17 @@ export const DESKTOP_ACTIONS = {
   },
   open_path: {
     label: "Ouvrir un dossier ou un fichier",
+    labelKey: "desktopActions.openPath",
     schema: z.object({ path: absPath }),
   },
   open_code: {
     label: "Ouvrir dans VS Code",
+    labelKey: "desktopActions.openCode",
     schema: z.object({ path: absPath }),
   },
   open_app: {
     label: "Lancer une application",
+    labelKey: "desktopActions.openApp",
     // A .desktop id: firefox, org.gnome.Nautilus, code…
     schema: z.object({
       app: z
@@ -41,6 +45,7 @@ export const DESKTOP_ACTIONS = {
   },
   notify: {
     label: "Afficher une notification",
+    labelKey: "desktopActions.notify",
     schema: z.object({
       title: z.string().trim().min(1).max(120),
       body: z.string().trim().max(500).optional(),
@@ -48,14 +53,17 @@ export const DESKTOP_ACTIONS = {
   },
   clipboard: {
     label: "Copier dans le presse-papiers",
+    labelKey: "desktopActions.clipboard",
     schema: z.object({ text: z.string().min(1).max(10_000) }),
   },
   lock: {
     label: "Verrouiller l'écran",
+    labelKey: "desktopActions.lock",
     schema: z.object({}),
   },
   shell: {
     label: "Commande shell (confirmée sur l'ordi)",
+    labelKey: "desktopActions.shell",
     schema: z.object({
       command: z.string().trim().min(1).max(2000),
       cwd: absPath.optional(),
@@ -66,6 +74,7 @@ export const DESKTOP_ACTIONS = {
     // that were explicitly approved at creation time. Never shown in the UI
     // action picker; the launcher-run route sets it directly.
     label: "Prompt agent (sans confirmation)",
+    labelKey: "desktopActions.agentRun",
     schema: z.object({
       command: z.string().trim().min(1).max(4000),
       input: z.string().max(200_000).optional(),

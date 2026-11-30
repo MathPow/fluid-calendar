@@ -1347,7 +1347,7 @@ function ExclusionsDialog({
           <Input
             type="email"
             value={email}
-            placeholder="nom@exemple.ca"
+            placeholder={t("envois.recipient.placeholder")}
             aria-label={t("envois.recipient.email")}
             onChange={(e) => setEmail(e.target.value)}
           />

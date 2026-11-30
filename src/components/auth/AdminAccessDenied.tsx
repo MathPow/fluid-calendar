@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useT } from "@/i18n/client";
 
 export default function AdminAccessDenied() {
+  const t = useT();
   const router = useRouter();
 
   return (
@@ -14,12 +16,11 @@ export default function AdminAccessDenied() {
       <div className="mb-4 rounded-full bg-destructive/10 p-4">
         <AlertTriangle className="h-12 w-12 text-destructive" />
       </div>
-      <h1 className="mb-2 text-2xl font-bold">Access Denied</h1>
+      <h1 className="mb-2 text-2xl font-bold">{t("auth.accessDenied.title")}</h1>
       <p className="mb-6 max-w-md text-center text-muted-foreground">
-        You don&apos;t have permission to access this page. This area is
-        restricted to administrators only.
+        {t("auth.accessDenied.body")}
       </p>
-      <Button onClick={() => router.push("/")}>Return to Home</Button>
+      <Button onClick={() => router.push("/")}>{t("auth.accessDenied.home")}</Button>
     </div>
   );
 }
